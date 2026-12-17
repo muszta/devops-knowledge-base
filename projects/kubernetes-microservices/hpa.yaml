@@ -1,0 +1,26 @@
+# Requires metrics-server in the cluster (see README).
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: devops-demo-app
+  namespace: devops-demo
+  labels:
+    app.kubernetes.io/name: devops-demo-app
+    app.kubernetes.io/part-of: devops-demo
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: devops-demo-app
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70 # % of the container's CPU *request* (50m)
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 120

@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: devops-demo
+  labels:
+    app.kubernetes.io/part-of: devops-demo
+    # Enforce the "restricted" Pod Security Standard - all pods here must run hardened
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted

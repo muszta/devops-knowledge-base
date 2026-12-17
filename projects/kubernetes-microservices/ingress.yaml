@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: devops-demo-app
+  namespace: devops-demo
+  labels:
+    app.kubernetes.io/name: devops-demo-app
+    app.kubernetes.io/part-of: devops-demo
+spec:
+  ingressClassName: nginx
+  rules:
+    # *.localtest.me is public DNS that always resolves to 127.0.0.1 - no hosts file edits needed.
+    - host: demo.localtest.me
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: devops-demo-app
+                port:
+                  name: http

@@ -1,0 +1,27 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: devops-demo
+
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - redis.yaml
+  - app-deployment.yaml
+  - app-service.yaml
+  - ingress.yaml
+  - hpa.yaml
+
+labels:
+  - pairs:
+      app.kubernetes.io/managed-by: kustomize
+    includeSelectors: false
+
+images:
+  # Local image loaded into kind/minikube (built from projects/dockerized-app).
+  - name: devops-demo-app
+    newTag: "1.0.0"
+  # To deploy the image pushed by the CI pipeline instead, use:
+  # - name: devops-demo-app
+  #   newName: ghcr.io/<owner>/devops-demo-app
+  #   newTag: sha-<short-sha>

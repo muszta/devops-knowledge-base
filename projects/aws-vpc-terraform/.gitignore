@@ -1,0 +1,15 @@
+# Terraform working directory and state (never commit state - it can contain sensitive data)
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfplan
+tfplan
+
+# Real variable values (keep only the .example file in git)
+terraform.tfvars
+*.auto.tfvars
+
+# Keep the provider lock file committed
+!.terraform.lock.hcl
